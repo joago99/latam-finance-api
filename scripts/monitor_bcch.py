@@ -19,7 +19,7 @@ from pathlib import Path
 import requests
 
 BCCH_USER = os.getenv("BCCH_USER", "joaquin.almendra@gmail.com")
-BCCH_PASS = os.getenv("BCCH_PASS", "BCCjoago20")
+BCCH_PASS = os.getenv("BCCH_PASS", "")
 BCCH_BASE = "https://si3.bcentral.cl/SieteRestWS/SieteRestWS.ashx"
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "chile" / "bcentral"
