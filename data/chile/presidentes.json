@@ -244,7 +244,7 @@
       "coalicion": "Apruebo Dignidad",
       "partido": "CS",
       "inicio": "2022-03-11",
-      "fin": "2026-07-22",
+      "fin": "2026-03-11",
       "color": "#117a65",
       "color_hex": "#117a65",
       "periodo_historico": "Democracia",
@@ -258,6 +258,35 @@
         "2024: Sistema frontal — Daños US$ 400 millones",
         "2025: Inflación retorna a meta 3%",
         "2025: Reforma previsional destrabada"
+      ]
+    },
+    {
+      "id": "kast",
+      "nombre": "José Antonio Kast Rist",
+      "coalicion": "Partido Republicano (renunció al asumir)",
+      "partido": "Independiente (ex-Republicano)",
+      "inicio": "2026-03-11",
+      "fin": null,
+      "color": "#1a237e",
+      "color_hex": "#1a237e",
+      "periodo_historico": "Democracia (gobierno en curso)",
+      "en_curso": true,
+      "meses_en_curso": 6,
+      "eventos_clave": [
+        "2026-03-11: Asume la presidencia ante Congreso Pleno",
+        "2026-03: 'Bencinazo' — alza histórica de combustibles por la guerra en Irán, el coste lo asumen los consumidores",
+        "2026-06: Desempleo alcanza 9,4% (marzo-mayo), el más alto en cinco años — INE",
+        "2026-07: IMACEC acumula 5 meses en negativo; amenaza de recesión técnica",
+        "2026-07: Aprobación cae a 37% y desaprobación a 60% (Cadem) — peor momento desde que asumió",
+        "2026-08: Inflación sorprende al alza y escala a 4,1% en doce meses",
+        "2026-09: Banco Central recorta proyección de crecimiento a 0,25%-0,75% (desde 1,0%-1,75%); desempleo 9,5%; inversión proyectada cae 0,3%"
+      ],
+      "referencias": [
+        {"fuente": "Senado de Chile", "titulo": "Ante Congreso Pleno: José Antonio Kast asumió como presidente de la República", "fecha": "2026-03-11", "url": "https://www.senado.cl/comunicaciones/noticias/ante-congreso-pleno-jose-antonio-kast-asumio-como-presidente-de-la"},
+        {"fuente": "La Tercera", "titulo": "José Antonio Kast asume como Presidente de Chile y pone en marcha el gobierno de emergencia", "fecha": "2026-03-11", "url": "https://www.latercera.com/politica/noticia/jose-antonio-kast-asume-como-presidente-de-chile-y-pone-en-marcha-el-gobierno-de-emergencia/"},
+        {"fuente": "El País Chile", "titulo": "El desempleo en Chile sube a 9,4%, la cifra más alta en cinco años", "fecha": "2026-06-30", "url": "https://elpais.com/chile/2026-06-30/el-desempleo-en-chile-sube-a-94-la-cifra-mas-alta-en-cinco-anos.html"},
+        {"fuente": "El País Chile", "titulo": "La popularidad de Kast cae a mínimos por el pesimismo económico y el desempleo", "fecha": "2026-07-06", "url": "https://elpais.com/chile/2026-07-06/la-popularidad-de-kast-cae-a-minimos-por-el-pesimismo-economico-y-el-desempleo.html"},
+        {"fuente": "El País Chile", "titulo": "Los primeros seis meses de Kast: desempleo récord y una economía que no logra despegar", "fecha": "2026-09-15", "url": "https://elpais.com/chile/2026-09-15/los-primeros-seis-meses-de-kast-desempleo-record-y-una-economia-que-no-logra-despegar.html"}
       ]
     }
   ]

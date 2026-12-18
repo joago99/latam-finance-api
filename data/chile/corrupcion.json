@@ -1,0 +1,116 @@
+{
+  "metadata": {
+    "titulo": "Principales casos de corrupción en Chile (1990-2026)",
+    "fuente": "Prensa chilena e internacional (Wikipedia, El País, Ciper, La Tercera, Biobío)",
+    "nota": "Montos en pesos chilenos nominales de la época. El color indica la afiliación política predominante de los involucrados.",
+    "escala_color": {
+      "izquierda": "#dc2626",
+      "derecha": "#2563eb",
+      "centro": "#0891b2",
+      "institucional": "#64748b",
+      "transversal": "#7c3aed"
+    }
+  },
+  "casos": [
+    {
+      "id": "riggs",
+      "nombre": "Caso Riggs",
+      "fecha": "2004",
+      "periodo": "Lagos",
+      "monto": "US$ 27 millones congelados",
+      "delito": "Lavado de dinero y enriquecimiento ilícito de Augusto Pinochet (cuentas secretas en el banco Riggs, EE.UU.)",
+      "involucrados": ["Augusto Pinochet y familia"],
+      "color": "institucional"
+    },
+    {
+      "id": "mop-gate",
+      "nombre": "Caso MOP-Gate",
+      "fecha": "2002-2003",
+      "periodo": "Lagos",
+      "monto": "Miles de millones de pesos (sobresueldos con fondos fiscales)",
+      "delito": "Desvío de fondos del Ministerio de Obras Públicas para pagar sobresueldos y financiar campañas",
+      "involucrados": ["Subsecretarios y funcionarios del MOP (gobierno de Ricardo Lagos, PPD-PS)"],
+      "color": "izquierda"
+    },
+    {
+      "id": "milicogate",
+      "nombre": "Caso Milicogate",
+      "fecha": "2014-2015",
+      "periodo": "Bachelet II",
+      "monto": "≈ $6.500 millones (Ley Reservada del Cobre)",
+      "delito": "Fraude al fisco en el Ejército de Chile mediante fondos reservados",
+      "involucrados": ["Altos oficiales del Ejército de Chile"],
+      "color": "institucional"
+    },
+    {
+      "id": "penta",
+      "nombre": "Caso Penta",
+      "fecha": "2014-2015",
+      "periodo": "Bachelet II",
+      "monto": "Financiamiento irregular de campañas (miles de millones)",
+      "delito": "Financiamiento ilegal de la política mediante boletas y facturas falsas del grupo Penta",
+      "involucrados": ["Carlos Alberto Délano", "Carlos Eugenio Lavín", "Jovino Novoa (UDI)", "Pablo Zalaquett (UDI)", "Ena von Baer (UDI)"],
+      "color": "derecha"
+    },
+    {
+      "id": "sqm",
+      "nombre": "Caso SQM",
+      "fecha": "2015",
+      "periodo": "Bachelet II",
+      "monto": "Financiamiento irregular de campañas",
+      "delito": "Platas políticas entregadas ilegalmente por Soquimich (SQM) a candidatos de todo el espectro",
+      "involucrados": ["Patricio Contesse (SQM)", "Políticos de UDI, RN, PPD, PS y DC"],
+      "color": "transversal"
+    },
+    {
+      "id": "caval",
+      "nombre": "Caso Caval",
+      "fecha": "2015",
+      "periodo": "Bachelet II",
+      "monto": "Crédito por $6.500 millones gestionado con información privilegiada",
+      "delito": "Tráfico de influencias y negociación incompatible en la compra de terrenos en Machalí",
+      "involucrados": ["Natalia Compagnon (nuera de Bachelet)", "Sebastián Dávalos (hijo de Bachelet)"],
+      "color": "izquierda"
+    },
+    {
+      "id": "corpesca",
+      "nombre": "Caso Corpesca",
+      "fecha": "2015",
+      "periodo": "Bachelet II",
+      "monto": "Financiamiento irregular de campañas",
+      "delito": "Aportes ilegales de la pesquera Corpesca a senadores de zonas pesqueras",
+      "involucrados": ["Senadores de la UDI y la DC (zonas pesqueras)"],
+      "color": "transversal"
+    },
+    {
+      "id": "pacogate",
+      "nombre": "Caso Pacogate",
+      "fecha": "2017",
+      "periodo": "Bachelet II",
+      "monto": "≈ $35.000 millones (la malversación más grande en la historia de Chile)",
+      "delito": "Fraude al fisco en Carabineros de Chile mediante gastos reservados",
+      "involucrados": ["Altos mandos de Carabineros de Chile (28 condenados)"],
+      "color": "institucional"
+    },
+    {
+      "id": "convenios",
+      "nombre": "Caso Convenios (Democracia Viva)",
+      "fecha": "2023",
+      "periodo": "Boric",
+      "monto": "$426 millones (Democracia Viva) + $500 millones (Urbanismo Social)",
+      "delito": "Traspaso irregular de fondos públicos a fundaciones vinculadas a Revolución Democrática (RD)",
+      "involucrados": ["Daniel Andrade (RD)", "Catalina Pérez (RD)", "Carlos Contreras (RD)", "Javiera Martínez (RD)"],
+      "color": "izquierda"
+    },
+    {
+      "id": "hermosilla",
+      "nombre": "Caso Hermosilla (Audios)",
+      "fecha": "2023-2024",
+      "periodo": "Boric",
+      "monto": "Coimas y sobornos en trámites tributarios y judiciales",
+      "delito": "Cohecho, soborno y tráfico de influencias revelado por audio filtrado (SII y CMF)",
+      "involucrados": ["Luis Hermosilla (abogado vinculado a la derecha)", "funcionarios del SII y la CMF", "jueces"],
+      "color": "derecha"
+    }
+  ]
+}

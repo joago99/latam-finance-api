@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chile por período presidencial — CápsulaData</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1a1206;--bg2:#241608;--card:#2b1c0c;--text:#f4e9d8;--muted:#c9a87a;--accent:#ea7317;--accent2:#eab308;--border:#3f2a14;--line:#5a3c1c}
+body{font-family:'Share Tech Mono',monospace;background:var(--bg);color:var(--text);line-height:1.5}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(234,115,23,0.04) 1px,transparent 1px);background-size:6px 6px;opacity:0.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2rem;border-bottom:2px solid var(--accent);position:sticky;top:0;background:var(--bg2);z-index:10}
+header .brand{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.04em;color:var(--text);text-shadow:1px 1px 0 #000;text-transform:uppercase}
+header .brand .sub{font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--accent2);display:block;letter-spacing:0.05em;text-transform:uppercase}
+.hero{padding:4.5rem 2rem 3rem;text-align:center;background:radial-gradient(circle at 50% 30%,#3a230d 0%,#1a1206 60%);border-bottom:2px solid var(--accent);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.06) 3px,rgba(0,0,0,0.06) 4px)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:400;line-height:0.95;color:var(--text);text-shadow:2px 2px 0 #000;letter-spacing:0.02em;text-transform:uppercase}
+.hero h1 span{background:linear-gradient(135deg,#ea7317,#eab308);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:1.4rem auto 0;color:var(--muted);font-size:0.95rem}
+section.block{padding:3rem 2rem;max-width:1100px;margin:0 auto;border-top:1px solid var(--border);position:relative;z-index:1}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;font-weight:400;margin-bottom:0.5rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.04em}
+.section-sub{color:var(--muted);max-width:720px;margin-bottom:1.8rem;font-size:0.85rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:0.8rem;background:var(--card)}
+th,td{padding:0.6rem 0.7rem;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg2);color:var(--accent2);font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;font-size:0.8rem}
+tr:hover td{background:rgba(234,115,23,0.06)}
+.dot{display:inline-block;width:10px;height:10px;margin-right:0.5rem;vertical-align:middle}
+.badge{display:inline-block;font-size:0.55rem;background:var(--accent);color:#1a1206;padding:0.1rem 0.4rem;margin-left:0.4rem;vertical-align:middle;font-weight:700;text-transform:uppercase}
+.yr{color:var(--muted);font-size:0.62rem;font-weight:400}
+.corr-dot{display:inline-block;width:10px;height:10px;margin-right:0.5rem;vertical-align:middle}
+.poltag{display:inline-block;font-size:0.6rem;border:1px solid;padding:0.05rem 0.4rem;text-transform:uppercase;letter-spacing:0.02em;white-space:nowrap}
+.invol{font-size:0.68rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.chart-box{background:var(--card);border:2px solid var(--line);padding:1.2rem;box-shadow:3px 3px 0 #000}
+.chart-box h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.1rem;color:var(--accent2);letter-spacing:0.03em;text-transform:uppercase;margin-bottom:0.3rem}
+.chart-box p{color:var(--muted);font-size:0.65rem;margin-bottom:0.8rem}
+.chart-canvas{position:relative;height:240px}
+.refs{list-style:none}
+.refs li{margin-bottom:0.7rem;padding:0.6rem 0.8rem;background:var(--card);border-left:3px solid var(--accent);font-size:0.78rem}
+.refs a{color:var(--accent2);text-decoration:none}
+.refs a:hover{text-decoration:underline}
+.refdate{color:var(--muted);font-size:0.65rem}
+.note{background:var(--bg2);border:2px solid var(--line);padding:1rem;font-size:0.72rem;color:var(--muted);margin-top:1.5rem}
+footer{border-top:2px solid var(--accent);padding:2.5rem 2rem;text-align:center;color:var(--muted);font-size:0.8rem;background:var(--bg2);position:relative;z-index:1}
+footer a{color:var(--accent2);text-decoration:none}
+@media(max-width:768px){header{padding:0.8rem 1rem}.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img src="logo.png" alt="" style="height:34px;width:auto;vertical-align:middle;margin-right:0.5rem">CápsulaData<span class="sub">Comparación objetiva por período presidencial</span></div>
+</header>
+
+<section class="hero">
+<h1>Chile por <span>período presidencial</span></h1>
+<p>Comparación objetiva de los principales indicadores económicos, sociales, de exportaciones e inversión extranjera, promediados por cada mandato. Fuente: Banco Central de Chile, INE y prensa chilena.</p>
+</section>
+
+<section class="block">
+<h2 class="section-title">Tabla comparativa</h2>
+<p class="section-sub">Promedios del período completo de cada presidente. Inflación y salarios como variación interanual promedio (%). Exportaciones en millones de dólares mensuales; IED como flujo acumulado 12 meses (millones USD).</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Presidente</th><th>Inflación %</th><th>Crec. PIB %</th><th>Desempleo %</th><th>USD/CLP</th><th>Salarios %</th><th>Export. M$/mes</th><th>IED M$</th></tr></thead>
+<tbody>
+<tr><td><span class="dot" style="background:#d35400"></span>Lagos <span class='yr'>(2000–2006)</span></td><td>2.8</td><td>4.8</td><td>9.7</td><td>621</td><td>—</td><td>2845</td><td>5105</td></tr>
+<tr><td><span class="dot" style="background:#922b21"></span>Bachelet I <span class='yr'>(2006–2010)</span></td><td>4.0</td><td>3.2</td><td>8.1</td><td>523</td><td>—</td><td>5213</td><td>11259</td></tr>
+<tr><td><span class="dot" style="background:#2980b9"></span>Piñera I <span class='yr'>(2010–2014)</span></td><td>2.6</td><td>5.4</td><td>7.0</td><td>498</td><td>3.1</td><td>6500</td><td>23133</td></tr>
+<tr><td><span class="dot" style="background:#7b241c"></span>Bachelet II <span class='yr'>(2014–2018)</span></td><td>3.6</td><td>1.9</td><td>6.7</td><td>645</td><td>1.9</td><td>5572</td><td>15886</td></tr>
+<tr><td><span class="dot" style="background:#2471a3"></span>Piñera II <span class='yr'>(2018–2022)</span></td><td>3.4</td><td>2.6</td><td>8.6</td><td>738</td><td>1.2</td><td>6608</td><td>12475</td></tr>
+<tr><td><span class="dot" style="background:#117a65"></span>Boric <span class='yr'>(2022–2026)</span></td><td>6.5</td><td>1.6</td><td>8.4</td><td>902</td><td>1.6</td><td>8507</td><td>15570</td></tr>
+<tr><td><span class="dot" style="background:#1a237e"></span>Kast <span class='yr'>(2026–actual)</span> <span class="badge">EN CURSO</span></td><td>4.1</td><td>—</td><td>9.3</td><td>920</td><td>3.1</td><td>10252</td><td>15536</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><strong>Nota de cobertura:</strong> exportaciones e IED disponibles desde 2003; salarios reales desde 2010. El período de Lagos (2000–2006) muestra exportaciones solo desde 2003. Kast está en curso (asumió 11-03-2026, ~6 meses), por lo que su crecimiento PIB aún no registra trimestres completos.</div>
+</section>
+
+<section class="block">
+<h2 class="section-title">Indicadores por presidente</h2>
+<p class="section-sub">Cada barra representa el promedio del indicador durante el mandato correspondiente. Colores por presidente.</p>
+<div class="charts">
+<div class="chart-box"><h3>Crecimiento PIB</h3><p>Variación anual promedio (%)</p><div class="chart-canvas"><canvas id="c_pib"></canvas></div></div>
+<div class="chart-box"><h3>Inflación</h3><p>Variación anual promedio (%)</p><div class="chart-canvas"><canvas id="c_inf"></canvas></div></div>
+<div class="chart-box"><h3>Desempleo</h3><p>Nivel promedio (%)</p><div class="chart-canvas"><canvas id="c_des"></canvas></div></div>
+<div class="chart-box"><h3>Tipo de cambio</h3><p>USD/CLP promedio</p><div class="chart-canvas"><canvas id="c_usd"></canvas></div></div>
+<div class="chart-box"><h3>Salarios reales</h3><p>Variación interanual promedio (%)</p><div class="chart-canvas"><canvas id="c_sal"></canvas></div></div>
+<div class="chart-box"><h3>Exportaciones totales</h3><p>Millones USD / mes</p><div class="chart-canvas"><canvas id="c_exp"></canvas></div></div>
+<div class="chart-box"><h3>Inversión extranjera</h3><p>IED flujo 12m (millones USD)</p><div class="chart-canvas"><canvas id="c_ied"></canvas></div></div>
+</div>
+</section>
+
+<section class="block">
+<h2 class="section-title">Referencias</h2>
+<p class="section-sub">Publicaciones de prensa chilena usadas para contextualizar el gobierno en curso de José Antonio Kast (asumió el 11 de marzo de 2026).</p>
+<ul class="refs">
+<li><a href="https://www.senado.cl/comunicaciones/noticias/ante-congreso-pleno-jose-antonio-kast-asumio-como-presidente-de-la" target="_blank" rel="noopener">Senado de Chile — Ante Congreso Pleno: José Antonio Kast asumió como presidente de la República</a> <span class="refdate">(2026-03-11)</span></li>
+<li><a href="https://www.latercera.com/politica/noticia/jose-antonio-kast-asume-como-presidente-de-chile-y-pone-en-marcha-el-gobierno-de-emergencia/" target="_blank" rel="noopener">La Tercera — José Antonio Kast asume como Presidente de Chile y pone en marcha el gobierno de emergencia</a> <span class="refdate">(2026-03-11)</span></li>
+<li><a href="https://elpais.com/chile/2026-06-30/el-desempleo-en-chile-sube-a-94-la-cifra-mas-alta-en-cinco-anos.html" target="_blank" rel="noopener">El País Chile — El desempleo en Chile sube a 9,4%, la cifra más alta en cinco años</a> <span class="refdate">(2026-06-30)</span></li>
+<li><a href="https://elpais.com/chile/2026-07-06/la-popularidad-de-kast-cae-a-minimos-por-el-pesimismo-economico-y-el-desempleo.html" target="_blank" rel="noopener">El País Chile — La popularidad de Kast cae a mínimos por el pesimismo económico y el desempleo</a> <span class="refdate">(2026-07-06)</span></li>
+<li><a href="https://elpais.com/chile/2026-09-15/los-primeros-seis-meses-de-kast-desempleo-record-y-una-economia-que-no-logra-despegar.html" target="_blank" rel="noopener">El País Chile — Los primeros seis meses de Kast: desempleo récord y una economía que no logra despegar</a> <span class="refdate">(2026-09-15)</span></li>
+</ul>
+<div class="note"><strong>Fuentes de datos:</strong> Banco Central de Chile (Balanza de pagos, cuentas nacionales, precios), Instituto Nacional de Estadísticas (INE). Las cifras de prensa son referenciales y se citan como contexto, no como dato oficial.</div>
+</section>
+
+<section class="block">
+<h2 class="section-title">Casos de corrupción</h2>
+<p class="section-sub">Principales casos de corrupción en Chile (1990–2026), con fecha, monto y color político de los involucrados. Rojo = izquierda, azul = derecha, celeste = centro, gris = institucional/Estado, púrpura = transversal.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Caso</th><th>Monto</th><th>Color político</th><th>Delito</th><th>Involucrados</th></tr></thead>
+<tbody>
+<tr><td><span class="corr-dot" style="background:#64748b"></span>Caso Riggs <span class="yr">(2004)</span></td><td>US$ 27 millones congelados</td><td><span class="poltag" style="border-color:#64748b;color:#64748b">Institucional/Estado</span></td><td>Lavado de dinero y enriquecimiento ilícito de Augusto Pinochet (cuentas secretas en el banco Riggs, EE.UU.)</td><td class="invol">Augusto Pinochet y familia</td></tr>
+<tr><td><span class="corr-dot" style="background:#dc2626"></span>Caso MOP-Gate <span class="yr">(2002-2003)</span></td><td>Miles de millones de pesos (sobresueldos con fondos fiscales)</td><td><span class="poltag" style="border-color:#dc2626;color:#dc2626">Izquierda</span></td><td>Desvío de fondos del Ministerio de Obras Públicas para pagar sobresueldos y financiar campañas</td><td class="invol">Subsecretarios y funcionarios del MOP (gobierno de Ricardo Lagos, PPD-PS)</td></tr>
+<tr><td><span class="corr-dot" style="background:#64748b"></span>Caso Milicogate <span class="yr">(2014-2015)</span></td><td>≈ $6.500 millones (Ley Reservada del Cobre)</td><td><span class="poltag" style="border-color:#64748b;color:#64748b">Institucional/Estado</span></td><td>Fraude al fisco en el Ejército de Chile mediante fondos reservados</td><td class="invol">Altos oficiales del Ejército de Chile</td></tr>
+<tr><td><span class="corr-dot" style="background:#2563eb"></span>Caso Penta <span class="yr">(2014-2015)</span></td><td>Financiamiento irregular de campañas (miles de millones)</td><td><span class="poltag" style="border-color:#2563eb;color:#2563eb">Derecha</span></td><td>Financiamiento ilegal de la política mediante boletas y facturas falsas del grupo Penta</td><td class="invol">Carlos Alberto Délano, Carlos Eugenio Lavín, Jovino Novoa (UDI), Pablo Zalaquett (UDI), Ena von Baer (UDI)</td></tr>
+<tr><td><span class="corr-dot" style="background:#7c3aed"></span>Caso SQM <span class="yr">(2015)</span></td><td>Financiamiento irregular de campañas</td><td><span class="poltag" style="border-color:#7c3aed;color:#7c3aed">Transversal</span></td><td>Platas políticas entregadas ilegalmente por Soquimich (SQM) a candidatos de todo el espectro</td><td class="invol">Patricio Contesse (SQM), Políticos de UDI, RN, PPD, PS y DC</td></tr>
+<tr><td><span class="corr-dot" style="background:#dc2626"></span>Caso Caval <span class="yr">(2015)</span></td><td>Crédito por $6.500 millones gestionado con información privilegiada</td><td><span class="poltag" style="border-color:#dc2626;color:#dc2626">Izquierda</span></td><td>Tráfico de influencias y negociación incompatible en la compra de terrenos en Machalí</td><td class="invol">Natalia Compagnon (nuera de Bachelet), Sebastián Dávalos (hijo de Bachelet)</td></tr>
+<tr><td><span class="corr-dot" style="background:#7c3aed"></span>Caso Corpesca <span class="yr">(2015)</span></td><td>Financiamiento irregular de campañas</td><td><span class="poltag" style="border-color:#7c3aed;color:#7c3aed">Transversal</span></td><td>Aportes ilegales de la pesquera Corpesca a senadores de zonas pesqueras</td><td class="invol">Senadores de la UDI y la DC (zonas pesqueras)</td></tr>
+<tr><td><span class="corr-dot" style="background:#64748b"></span>Caso Pacogate <span class="yr">(2017)</span></td><td>≈ $35.000 millones (la malversación más grande en la historia de Chile)</td><td><span class="poltag" style="border-color:#64748b;color:#64748b">Institucional/Estado</span></td><td>Fraude al fisco en Carabineros de Chile mediante gastos reservados</td><td class="invol">Altos mandos de Carabineros de Chile (28 condenados)</td></tr>
+<tr><td><span class="corr-dot" style="background:#dc2626"></span>Caso Convenios (Democracia Viva) <span class="yr">(2023)</span></td><td>$426 millones (Democracia Viva) + $500 millones (Urbanismo Social)</td><td><span class="poltag" style="border-color:#dc2626;color:#dc2626">Izquierda</span></td><td>Traspaso irregular de fondos públicos a fundaciones vinculadas a Revolución Democrática (RD)</td><td class="invol">Daniel Andrade (RD), Catalina Pérez (RD), Carlos Contreras (RD), Javiera Martínez (RD)</td></tr>
+<tr><td><span class="corr-dot" style="background:#2563eb"></span>Caso Hermosilla (Audios) <span class="yr">(2023-2024)</span></td><td>Coimas y sobornos en trámites tributarios y judiciales</td><td><span class="poltag" style="border-color:#2563eb;color:#2563eb">Derecha</span></td><td>Cohecho, soborno y tráfico de influencias revelado por audio filtrado (SII y CMF)</td><td class="invol">Luis Hermosilla (abogado vinculado a la derecha), funcionarios del SII y la CMF, jueces</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><strong>Nota:</strong> montos nominales de la época; los casos con participación de instituciones del Estado (Carabineros, Ejército) se marcan como "institucional". Datos recopilados de prensa chilena e internacional.</div>
+</section>
+
+<footer>
+<div>CápsulaData · Datos macro de Chile por período presidencial</div>
+<div style="margin-top:0.6rem;opacity:0.7">Fuentes oficiales · Metodología documentada · Actualizado 2026</div>
+</footer>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script>
+const D = {"labels": ["Lagos", "Bachelet I", "Piñera I", "Bachelet II", "Piñera II", "Boric", "Kast"], "colores": ["#d35400", "#922b21", "#2980b9", "#7b241c", "#2471a3", "#117a65", "#1a237e"], "inflacion": [2.84, 3.95, 2.64, 3.61, 3.42, 6.45, 4.07], "pib": [4.77, 3.23, 5.43, 1.9, 2.65, 1.63, null], "desempleo": [9.68, 8.14, 6.97, 6.65, 8.59, 8.43, 9.27], "usd": [621.18, 522.67, 497.65, 644.92, 738.06, 902.23, 920.16], "salarios": [null, null, 3.15, 1.85, 1.2, 1.62, 3.08], "exportaciones": [2845.36, 5212.58, 6500.3, 5572.27, 6607.69, 8507.37, 10251.94], "ied": [5105.13, 11258.52, 23132.85, 15885.54, 12474.61, 15569.54, 15535.79]};
+const nulls = v => v===null ? null : v;
+function mk(id, data, label, unit){
+  const ctx = document.getElementById(id);
+  if(!ctx) return;
+  new Chart(ctx, {
+    type:'bar',
+    data:{labels:D.labels, datasets:[{label, data:data.map(nulls), backgroundColor:D.colores, borderColor:'#000', borderWidth:1}]},
+    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{y:{ticks:{color:'#c9a87a',font:{family:'Share Tech Mono',size:9}},grid:{color:'#3f2a14'}},
+              x:{ticks:{color:'#f4e9d8',font:{family:'Share Tech Mono',size:8}},grid:{display:false}}}}
+  });
+}
+mk('c_pib', D.pib, 'Crecimiento PIB %', '%');
+mk('c_inf', D.inflacion, 'Inflación %', '%');
+mk('c_des', D.desempleo, 'Desempleo %', '%');
+mk('c_usd', D.usd, 'USD/CLP', '');
+mk('c_sal', D.salarios, 'Salarios %', '%');
+mk('c_exp', D.exportaciones, 'Exportaciones M$', '');
+mk('c_ied', D.ied, 'IED M$', '');
+</script>
+</body>
+</html>
